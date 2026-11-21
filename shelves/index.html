@@ -20,11 +20,7 @@
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#14120f; --sheet:#1c1915; --ink:#ece5d8; --muted:#a2988a; --line:#332e27;
-    --brass:#d6b26a; --vp:#24201b; --tag:#24201b; --warn:#e2a24a; color-scheme:dark}
-}
+/* Light by default; dark only when chosen with the Light / Dark switch. */
 :root[data-theme="dark"]{
   --ground:#14120f; --sheet:#1c1915; --ink:#ece5d8; --muted:#a2988a; --line:#332e27;
   --brass:#d6b26a; --vp:#24201b; --tag:#24201b; --warn:#e2a24a; color-scheme:dark}
@@ -188,8 +184,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 // ---------- light / dark
 const root = document.documentElement;
-const darkQ = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQ.matches;
+const isDark = () => root.dataset.theme === 'dark';
 function syncTheme(){
   document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.themeSet === 'dark') === isDark())));
   const c = new THREE.Color(getComputedStyle(root).getPropertyValue('--vp').trim());
@@ -201,7 +196,6 @@ document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('c
   try { localStorage.setItem('duneland-theme', b.dataset.themeSet); } catch (e) {}
   syncTheme();
 }));
-darkQ.addEventListener('change', syncTheme);
 
 // ---------- renderer
 const stage = $('stage');
