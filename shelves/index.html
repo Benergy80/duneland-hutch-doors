@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Bar Shelves</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Installation sequence for the hanging glass bar shelves, Duneland Beach Residence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%272%27 y=%271%27 width=%2712%27 height=%2714%27 fill=%27none%27 stroke=%27%238c6a2c%27 stroke-width=%272%27/%3E%3Cline x1=%278%27 y1=%271%27 x2=%278%27 y2=%2715%27 stroke=%27%238c6a2c%27 stroke-width=%271.5%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try { const t = localStorage.getItem('duneland-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+/* Same drawing table as the hutch doors page: the model fills the sheet, a control rail on the right reads like a title block. */
+:root{
+  --ground:#ebe6de; --sheet:#f5f2ec; --ink:#1e1b17; --muted:#6a6358; --line:#d5cdc1;
+  --brass:#8c6a2c; --vp:#d9d2c6; --tag:#fffdf8; --warn:#b06a12;
+  --f-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#14120f; --sheet:#1c1915; --ink:#ece5d8; --muted:#a2988a; --line:#332e27;
+    --brass:#d6b26a; --vp:#24201b; --tag:#24201b; --warn:#e2a24a; color-scheme:dark}
+}
+:root[data-theme="dark"]{
+  --ground:#14120f; --sheet:#1c1915; --ink:#ece5d8; --muted:#a2988a; --line:#332e27;
+  --brass:#d6b26a; --vp:#24201b; --tag:#24201b; --warn:#e2a24a; color-scheme:dark}
+html,body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 32px}
+.wrap{max-width:1500px;margin:0 auto;display:grid;gap:14px}
+header.bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.name{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+.proj{color:var(--muted);font-size:13px;margin:4px 0 0}
+.proj b{color:var(--ink);font-weight:600}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--sheet)}
+.mode button{font:600 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.mode button:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.viewport{position:relative;background:var(--vp);border:1px solid var(--line);border-radius:6px;overflow:hidden;height:min(82vh,880px);min-height:440px}
+#gl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.views{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:2}
+.views .btn{pointer-events:auto}
+.btn{font:500 12.5px/1 var(--f-body);color:var(--ink);background:color-mix(in srgb,var(--sheet) 88%,transparent);border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer;backdrop-filter:blur(6px)}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--ink);color:var(--sheet);border-color:var(--ink);min-width:74px}
+.btn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.btn:disabled{opacity:.45;cursor:default}
+.caption{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;pointer-events:none;z-index:2}
+.caption .step{max-width:min(640px,100%);font:600 13.5px/1.35 var(--f-display);background:color-mix(in srgb,var(--sheet) 92%,transparent);border:1px solid var(--line);border-radius:4px;padding:7px 10px;backdrop-filter:blur(6px)}
+.caption .step small{display:block;font:500 11.5px/1.3 var(--f-mono);color:var(--muted);margin-bottom:2px}
+.caption .step small b{color:var(--brass);font-weight:500}
+.caption .legend{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--sheet) 92%,transparent);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+.note{position:absolute;max-width:240px;font:500 12px/1.35 var(--f-body);background:color-mix(in srgb,var(--tag) 95%,transparent);color:var(--ink);
+  border:1px solid var(--line);border-left:2px solid var(--brass);padding:5px 8px;border-radius:3px;transition:opacity .25s}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:500 13px var(--f-mono);color:var(--muted)}
+
+.rail{display:grid;gap:12px;min-width:0}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.eyebrow{font:600 11px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.seqrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.count{font:500 12px var(--f-mono);color:var(--muted);margin-left:auto}
+.track{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:10px}
+.track i{display:block;height:100%;width:0;background:var(--brass)}
+.steps{max-height:min(46vh,460px);overflow:auto;margin-top:8px;padding-right:4px}
+.phase{margin:12px 0 2px;font:600 11px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.steps button{display:grid;grid-template-columns:28px 1fr;gap:6px;width:100%;text-align:left;font:400 13px/1.38 var(--f-body);color:var(--muted);background:none;border:0;padding:5px 4px;border-radius:3px;cursor:pointer}
+.steps .sid{font:500 11.5px/1.5 var(--f-mono);color:var(--muted)}
+.steps .who{font:500 11px var(--f-mono);color:var(--brass);margin-right:5px}
+.steps button:hover{color:var(--ink)}
+.steps li.done button{color:var(--ink)}
+.steps li.on button{color:var(--ink);background:color-mix(in srgb,var(--brass) 16%,transparent)}
+.steps button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+
+.pview{position:relative;height:250px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--vp);margin-bottom:10px}
+#pgl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.phint{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--muted);pointer-events:none}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pgrid .btn{padding:7px 8px;text-align:left;line-height:1.25}
+.pinfo{font-size:13px;line-height:1.45;margin:10px 0}
+.pinfo b{font-weight:600;font-family:var(--f-display);font-size:14.5px}
+.pinfo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:12.5px}
+.pinfo dt{color:var(--muted)} .pinfo dd{margin:0;font-family:var(--f-mono);font-size:12px}
+.pchk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:10px;cursor:pointer}
+
+.notes-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.notes-s h2{font:600 17px/1.2 var(--f-display);margin:0 0 10px;text-wrap:balance}
+.notes-s p,.notes-s li{font-size:14px;max-width:68ch}
+.notes-s ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.spec dt{font:600 12.5px var(--f-mono);color:var(--brass)} .spec dd{margin:0 0 10px;font-size:14px}
+dl.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 14px;margin:0;font-size:13.5px}
+dl.facts dt{color:var(--muted)} dl.facts dd{margin:0;font-family:var(--f-mono);font-size:12.5px}
+.src{font-size:12.5px;color:var(--muted)}
+@media (max-width:980px){.stage{grid-template-columns:1fr}.viewport{height:64vh;min-height:380px}}
+@media (max-width:640px){.note{max-width:170px;font-size:11px}.caption .legend{display:none}}
+</style>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div>
+      <h1 class="name">Kitchen Bar Shelves</h1>
+      <p class="proj"><b>Duneland Beach Residence</b> · Michigan City, Indiana · Kitchen 205. Three glass shelves hung from the ceiling on four brass rods that pass into the counter.</p>
+    </div>
+    <div class="mode" role="group" aria-label="Light or dark">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <section class="viewport" id="stage" aria-label="Kitchen Bar Shelves in 3D">
+      <canvas id="gl"></canvas>
+      <svg id="leads" aria-hidden="true"></svg>
+      <div id="notes" aria-hidden="true"></div>
+      <div class="loading" id="load">Loading the model…</div>
+      <div class="views" id="views" role="group" aria-label="Camera views"></div>
+      <div class="caption">
+        <span class="step" id="cap" aria-live="polite">Assembled</span>
+        <span class="legend" id="legend"></span>
+      </div>
+    </section>
+
+    <aside class="rail">
+      <div class="card">
+        <p class="eyebrow">Installation, step by step</p>
+        <div class="seqrow">
+          <button class="btn primary" id="play">Play</button>
+          <button class="btn" id="prev" aria-label="Previous step">&#8592;</button>
+          <button class="btn" id="next" aria-label="Next step">&#8594;</button>
+          <button class="btn" id="whole">Assembled</button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="track"><i id="prog"></i></div>
+        <div class="steps" id="steps"></div>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Parts</p>
+        <div class="pview"><canvas id="pgl" aria-label="The selected part in 3D"></canvas><span class="phint">Drag to turn, scroll to zoom</span></div>
+        <div class="pgrid" id="pgrid" role="group" aria-label="Choose a part"></div>
+        <div class="pinfo" id="pinfo">Loading the parts…</div>
+        <div class="seqrow">
+          <button class="btn" id="p-above">From above</button>
+          <button class="btn" id="p-below">From below</button>
+          <button class="btn" id="p-side">From the side</button>
+          <button class="btn" id="p-find">Show it in the model</button>
+        </div>
+        <label class="pchk" id="pcutl" hidden><input type="checkbox" id="p-cut"> Cut open to show the threads inside</label>
+      </div>
+    </aside>
+  </div>
+
+  <section class="notes-s">
+    <div class="card" id="about"></div>
+    <div class="card"><h2>Key dimensions</h2><dl class="facts" id="facts"></dl></div>
+    <div class="card" id="finishes"></div>
+    <div class="card" id="confirm"></div>
+  </section>
+  <p class="src" style="margin:0">Model from the ChiLab shop set, Draft 2 (11/21/26). All dimensions V.I.F. · ChiLab Studio · Chicago</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Motion rules match projects/install_motion.py (the collision check replays the same steps).
+const CFG = {"materials":{"usec":{"color":"#c8a560","metal":0.85,"rough":0.32},"lsec":{"color":"#c8a560","metal":0.85,"rough":0.32},"brod":{"color":"#c8a560","metal":0.85,"rough":0.32},"sleeve":{"color":"#c8a560","metal":0.85,"rough":0.32},"collar":{"color":"#c8a560","metal":0.85,"rough":0.32},"lframe":{"color":"#c8a560","metal":0.85,"rough":0.32},"uframe":{"color":"#c8a560","metal":0.85,"rough":0.32},"spacer":{"color":"#c8a560","metal":0.85,"rough":0.32},"glass":{"glass":true,"color":"#8a6a48","opacity":0.42},"gbush":{"glass":true,"color":"#f4f6f4","opacity":0.3},"sbush":{"color":"#f1efe8","rough":0.6},"allthread":{"color":"#9a9a9a","metal":0.9,"rough":0.3},"stud":{"color":"#9a9a9a","metal":0.9,"rough":0.3},"cabthr":{"color":"#9a9a9a","metal":0.9,"rough":0.3},"nut":{"color":"#9a9a9a","metal":0.9,"rough":0.3},"washer":{"color":"#9a9a9a","metal":0.9,"rough":0.3},"cplate":{"color":"#b9bcc0","metal":0.85,"rough":0.35},"insert":{"color":"#b08d57","metal":0.8,"rough":0.4},"oak":{"color":"#c49a63","rough":0.7},"osb":{"color":"#d9c08f","rough":0.9},"backer":{"color":"#c9a874","rough":0.85},"counter":{"color":"#d6d2ca","rough":0.35},"cabtop":{"color":"#cdb894","rough":0.8},"cabinet":{"color":"#bfae92","rough":0.8},"shore":{"color":"#e2d8c4","rough":0.9},"laser":{"color":"#ff3b30","emissive":"#ff2a1a","rough":0.4}},"threads":{"allthread":{"pitch":0.05555555555555555,"depth":0.034},"stud":{"pitch":0.05555555555555555,"depth":0.034},"cabthr":{"pitch":0.05555555555555555,"depth":0.034},"insert":{"pitch":0.1,"depth":0.03}},"context":["counter","cabtop","cabinet"],"hide_when_done":["shore","laser"],"center":[7.533,-138.904,50],"cams":{"overall":{"eye":[-150,-365,95],"target":[7.5,-139,55]},"ceiling":{"eye":[-70,-262,66],"target":[7.5,-139,108]},"ceilDet":{"eye":[-22.366999999999997,-159.404,112.3],"target":[-18.866999999999997,-146.404,114.7]},"base":{"eye":[-30.467,-163.404,8],"target":[-19.467,-146.404,0]},"cabinet":{"eye":[-25.467,-157.404,-4.5],"target":[-19.467,-146.404,-2.0]},"top":{"eye":[-75,-255,92],"target":[7.5,-139,70]},"mid":{"eye":[-75,-255,68],"target":[7.5,-139,46]},"low":{"eye":[-75,-255,44],"target":[7.5,-139,22]},"j3":{"eye":[-29.467,-163.404,73.6],"target":[-19.467,-146.404,70.6]},"j2":{"eye":[-29.467,-163.404,50.0],"target":[-19.467,-146.404,47.0]},"j1":{"eye":[-29.467,-163.404,26.0],"target":[-19.467,-146.404,23.0]},"sleeveBase":{"eye":[-29.467,-163.404,80.2],"target":[-19.467,-146.404,77.2]},"tilt":{"eye":[-27,-205,21],"target":[-27,-146.4,12.5]},"three":{"eye":[-120,-250,140],"target":[7.5,-139,55]}},"start_cam":"overall","phases":{"A":"Before ChiLab","B":"Ceiling points","C":"Top shelf","D":"Middle shelf","E":"Bottom shelf","F":"Cabinet and finish"},"steps":[{"id":"A1","who":"GC","label":"Solid backer pads above the ceiling at the four rod points: 12\" x 12\", 1 1/2\" min., bottom 2\" above the finish ceiling.","dur":4.5,"cam":"ceiling","parts":[{"g":"backer","keys":[[0,0,0,12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,115.25],"t":"12\" x 12\" pad (or a continuous strip): catches the point wherever the counter core puts it","o":[-60,-80]}]},{"id":"A2","who":"GC","label":"1/2\" OSB and 3/4\" oak ceiling.","dur":4.5,"cam":"ceiling","parts":[{"g":"osb_site","at":[0,0.6],"keys":[[0,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"oak_site","at":[0.3,1],"keys":[[0,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"A3","who":"Stone","label":"Base in place: cabinet and counter, cored 3/4\" through the stone at the four rods.","dur":4,"cam":"base","parts":[],"notes":[{"p":[-19.467,-146.404,0],"t":"3/4\" core through the stone","o":[-190,-40]}]},{"id":"B1","who":"ChiLab","label":"Drill 3/8\" through the cabinet top at the center of each core.","dur":4,"cam":"cabinet","cut":["counter~a","cabtop~a"],"parts":[],"notes":[{"p":[-19.467,-146.404,-1.9],"t":"3/8\" hole for the hold-down all-thread","o":[-200,40]}]},{"id":"B2","who":"ChiLab","label":"Laser plumb up from each counter core and mark the four ceiling points.","dur":4.5,"cam":"overall","parts":[{"g":"laser","keys":[[0,0,0,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,100],"t":"The ceiling points follow the stone cores, not the drawings","o":[-230,-20]}]},{"id":"B3","who":"ChiLab","label":"Drill 9/16\" through the oak and OSB at each mark. Pilot into the backer.","dur":4,"cam":"ceilDet","remove":["oak_site","osb_site","laser"],"parts":[{"g":"oak","keys":[[0,0,0,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"osb","keys":[[0,0,0,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.186999999999998,-146.404,113.25],"t":"9/16\" hole: 1/32\" shadow gap around the 1/2\" sleeve","o":[40,60]}]},{"id":"B4","who":"ChiLab","label":"Drive a 5/16-18 threaded insert up through each hole into the backer.","dur":5,"cam":"ceilDet","cut":["oak~a","osb~a","backer~a"],"parts":[{"g":"insert","keys":[[0,0,0,-6,0,5,0],[0.35,0,0,-0.8,0,5,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,115.6],"t":"5/16-18 insert for hardwood, 1/2\" OD","o":[60,-60]},{"p":[-22.467,-146.404,113.8],"t":"3/4\" oak, 1/2\" OSB","o":[-60,40]},{"p":[-22.467,-146.404,116.0],"t":"Solid backer, 2\" up","o":[-60,-40]}]},{"id":"B5","who":"ChiLab","label":"Thread the 5/16\" stainless all-thread up into each insert, with thread locker.","dur":5.5,"cam":"ceilDet","cut":["oak~a","osb~a","backer~a"],"parts":[{"g":"allthread","keys":[[0,0,0,-16,0,9,0],[0.4,0,0,-0.75,0,9,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,112],"t":"5/16-18 stainless all-thread, 46 3/8\" long","o":[40,50]}]},{"id":"B6","who":"ChiLab","label":"Measure counter to ceiling at each rod. Cut each sleeve: that height, less 6'-4 3/8\", plus 1\".","dur":4,"cam":"overall","parts":[],"notes":[{"p":[-19.467,-146.404,95],"t":"Sleeve: 1/2\" OD x .065 brass tube, cut on site, so the ceiling can sit high or low","o":[-250,-30]}]},{"id":"B7","who":"ChiLab","label":"Slide each sleeve up over its all-thread and park it 3/4\" high in the ceiling. Nylon bushings hold it there.","dur":5,"cam":"ceiling","parts":[{"g":"sleeve","keys":[[0,0,0,-46,0,0,0],[1,0,0,0.75,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"sbush","keys":[[0,0,0,-46,0,0,0],[1,0,0,0.75,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,90],"t":"Parked high so the top shelf can come up under it","o":[-220,20]}]},{"id":"C1","who":"ChiLab","label":"Carry the top shelf in low (assembled on padded horses: frames, glass, bushings, corner spacers) and lift it over the four all-threads.","dur":6,"cam":"top","parts":[{"g":"lframe3","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"glass3","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"gbush3","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"spacer3","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"uframe3","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,70],"t":"All-thread passes up through the corner hole","o":[-200,30]}]},{"id":"C2","who":"ChiLab","label":"Slide two padded T-shores in under the frame. The shelf rests on them.","dur":4,"cam":"top","parts":[{"g":"shore3","keys":[[0,0,-40,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"C3","who":"ChiLab","label":"Spin an upper rod section up each all-thread end until it carries its corner at the laser height.","dur":6.5,"cam":"j3","cut":["usec~top","lframe3~a","spacer3~a","glass3~a","gbush3~a","uframe3~a"],"parts":[{"g":"usec","keys":[[0,0,0,-14,0,9,0],[0.35,0,0,-1.5,0,9,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"stud2","keys":[[0,0,0,-14,0,9,0],[0.35,0,0,-1.5,0,9,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,70.2],"t":"2 1/2\" tapped, 1 1/2\" engaged: +/-1\" of height at each corner","o":[-250,-30]},{"p":[-19.467,-146.404,71.13],"t":"Section end bears on the frame. No gap","o":[60,-50]},{"p":[-19.467,-146.404,52.5],"t":"Stud set in the shop, thread locker","o":[60,30]}]},{"id":"C4","who":"ChiLab","label":"Level the top shelf corner to corner by turning the sections. Shores out: it hangs from the ceiling.","dur":4,"cam":"top","remove":["shore3"],"parts":[],"notes":[{"p":[7.5,-146.4,71.125],"t":"Bottom of frame 5'-11 1/8\" above the counter","o":[40,50]}]},{"id":"D1","who":"ChiLab","label":"Carry the middle shelf in low and lift it over the four studs.","dur":5.5,"cam":"mid","parts":[{"g":"lframe2","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"glass2","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"gbush2","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"spacer2","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"uframe2","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"D2","who":"ChiLab","label":"T-shores in under the middle shelf.","dur":3.5,"cam":"mid","parts":[{"g":"shore2","keys":[[0,0,-40,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"D3","who":"ChiLab","label":"Spin a lower rod section up each stud. Hold the section above with a strap wrench and snug: the shelf is clamped.","dur":6,"cam":"j2","cut":["usec~bot","lsec~top","lframe2~a","uframe2~a","spacer2~a","glass2~a","gbush2~a"],"parts":[{"g":"lsec","keys":[[0,0,0,-14,0,7,0],[0.35,0,0,-0.75,0,7,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"stud1","keys":[[0,0,0,-14,0,7,0],[0.35,0,0,-0.75,0,7,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,50],"t":"5/16-18 stainless stud, 6 3/4\": 3/4\" into each rod end","o":[-250,-40]},{"p":[-19.467,-146.404,47.125],"t":"Shelf clamped between two rod ends","o":[60,40]}]},{"id":"D4","who":"ChiLab","label":"Shores out.","dur":3,"cam":"mid","remove":["shore2"],"parts":[]},{"id":"E1","who":"ChiLab","label":"Carry the bottom shelf in low and lift it over the studs.","dur":5.5,"cam":"low","parts":[{"g":"lframe1","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"glass1","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"gbush1","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"spacer1","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"uframe1","keys":[[0,0,-40,-12,0,0,0],[0.4,0,0,-12,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"E2","who":"ChiLab","label":"T-shores in under the bottom shelf.","dur":3.5,"cam":"low","parts":[{"g":"shore1","keys":[[0,0,-40,0,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}]},{"id":"E3","who":"ChiLab","label":"Slip a brass collar onto each bottom rod. Tip the rod in under the glass and drop its foot into the core.","dur":7,"cam":"tilt","cut":["counter~a","cabtop~a"],"parts":[{"g":"brod","pivot":[0,0,-11.8125],"tilt_out":true,"keys":[[0,0,-20,0.8,28,0,0],[0.2,0,0,0.8,28,0,0],[0.38,-0.09,0,0.15,25,0,0],[0.55,-0.1,0,-0.2,15,0,0],[0.72,-0.1,0,-0.65,8,0,0],[0.88,0,0,-0.8,0,0,0],[1,0,0,-0.75,0,0,0]],"at":[0,1],"tilt_axis":"y","spin_axis":"z"},{"g":"collar","pivot":[0,0,0.25],"tilt_out":true,"keys":[[0,0,-20,0.8,28,0,2.5],[0.2,0,0,0.8,28,0,2.5],[0.38,-0.09,0,0.15,25,0,2.5],[0.55,-0.1,0,-0.2,15,0,2.5],[0.72,-0.1,0,-0.65,8,0,2.5],[0.88,0,0,-0.8,0,0,2.5],[1,0,0,-0.75,0,0,2.5]],"at":[0,1],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,0],"t":"Foot drops 1 1/4\" into the 3/4\" core, so the rod can stand up under the stud","o":[60,30]},{"p":[-27.467,-146.404,22],"t":"Top swings under the glass, clear of the frame","o":[-230,-40]}]},{"id":"E4","who":"ChiLab","label":"Spin each bottom rod up onto its stud. Hold the section above and snug: the bottom shelf is clamped.","dur":5.5,"cam":"j1","cut":["lsec~bot","brod~top","lframe1~a","uframe1~a","spacer1~a","glass1~a","gbush1~a"],"parts":[{"g":"brod","keys":[[0,0,0,-0.75,0,6,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"collar","pivot":[0,0,0.25],"keys":[[0,0,0,-0.75,0,0,2.5],[1,0,0,0,0,0,2.5]],"at":[0,1],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,22.6],"t":"Rod rises 3/4\" onto the stud","o":[-200,30]}]},{"id":"E5","who":"ChiLab","label":"Shores out.","dur":3,"cam":"low","remove":["shore1"],"parts":[]},{"id":"F1","who":"ChiLab","label":"Slide each collar down the rod into the core. It sits on the cabinet top, flush with the stone.","dur":4.5,"cam":"base","cut":["counter~a","cabtop~a"],"parts":[{"g":"collar","keys":[[0,0,0,0,0,0,2.5],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.166999999999998,-146.404,0],"t":"Flush brass collar closes the core. The rod reads as standing in the stone","o":[50,-40]},{"p":[-19.467,-146.404,-0.5],"t":"Rod foot 1/2\" down in the stone","o":[-210,40]}]},{"id":"F2","who":"ChiLab","label":"From inside the cabinet: thread a short all-thread up through the cabinet top into the foot of each rod.","dur":5,"cam":"cabinet","cut":["counter~a","cabtop~a","collar~a","brod~foot"],"parts":[{"g":"cabthr","keys":[[0,0,0,-4,0,8,0],[0.35,0,0,-0.75,0,8,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,-0.2],"t":"5/16-18 stainless, 3 1/2\" long, 3/4\" into the rod","o":[50,-50]}]},{"id":"F3","who":"ChiLab","label":"Plate and washer up the all-thread to the underside of the cabinet top.","dur":4,"cam":"cabinet","cut":["counter~a","cabtop~a","collar~a","brod~foot"],"parts":[{"g":"cplate","keys":[[0,0,0,-1.5,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"washer","at":[0.25,1],"keys":[[0,0,0,-1.5,0,0,0],[1,0,0,0,0,0,0]],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-18.467,-146.404,-2.4],"t":"2\" x 2\" x 1/4\" plate","o":[60,30]}]},{"id":"F4","who":"ChiLab","label":"Run the nut up: snug only. It keeps the rod from moving; the weight stays on the ceiling.","dur":5,"cam":"cabinet","cut":["counter~a","cabtop~a","collar~a","brod~foot"],"parts":[{"g":"nut","keys":[[0,0,0,-1.0,0,8,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,-2.7],"t":"5/16-18 hex nut, snug. Do not draw the rods down","o":[-240,30]}]},{"id":"F5","who":"ChiLab","label":"Let each sleeve down onto the top shelf.","dur":4,"cam":"sleeveBase","parts":[{"g":"sleeve","keys":[[0,0,0,0.75,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"},{"g":"sbush","keys":[[0,0,0,0.75,0,0,0],[1,0,0,0,0,0,0]],"at":[0,1],"pivot":[0,0,0],"tilt_axis":"y","spin_axis":"z"}],"notes":[{"p":[-19.467,-146.404,76.4],"t":"Sleeve sits on the frame. No gap","o":[60,-30]}]},{"id":"F6","who":"ChiLab","label":"At the ceiling the sleeve runs 1\" up the hole, so the ceiling can be up to 1\" higher than drawn.","dur":4,"cam":"ceilDet","cut":["oak~a","osb~a","backer~a","sleeve~top"],"parts":[],"notes":[{"p":[-19.217,-146.404,114.25],"t":"Top of sleeve 1\" above the finish ceiling","o":[70,20]},{"p":[-19.767,-146.404,114.9],"t":"3/4\" of room above the sleeve","o":[-90,-50]},{"p":[-19.666999999999998,-146.404,112.5],"t":"All-thread inside the sleeve, nylon bushing at the top","o":[-90,50]}]},{"id":"F7","who":"ChiLab","label":"Check level and plumb. Clean the glass and the brass.","dur":3.5,"cam":"overall","parts":[]}],"focus":[-19.467,-146.404,60],"views":[["Front","overall"],["Three-quarter","three"],["Ceiling","ceilDet"],["Top shelf joint","j3"],["Middle joint","j2"],["Counter","base"],["Cabinet","cabinet"]],"legend":[["#c8a560","Satin brass, MTL-03"],["#8a6a48","Bronze glass"],["#9a9a9a","Stainless"],["#c49a63","Oak ceiling"],["#d6d2ca","Stone counter"]],"parts":[{"name":"Threaded insert","groups":["insert"],"one":true,"info":"Driven up into the backer through the 9/16\" ceiling hole. The all-thread hangs from it.","spec":[["Size","5/16-18, 1/2\" OD, 3/4\" long, for hardwood"],["Qty","4"]]},{"name":"Ceiling all-thread","groups":["allthread"],"one":true,"info":"Hangs from the insert, passes through the top shelf, and ends 1 1/2\" into the upper rod section.","spec":[["Size","5/16-18 x 46 3/8\""],["Material","18-8 stainless"],["Qty","4"]]},{"name":"Sleeve","groups":["sleeve","sbush"],"one":true,"cut":{"sleeve":"top"},"info":"Covers the all-thread from the top shelf to the ceiling. Cut to length on site; runs 1\" up into the ceiling hole. Nylon bushings in both ends center it.","spec":[["Size","1/2\" OD x .065 wall"],["Length","37 7/8\" nominal, cut on site"],["Qty","4"]]},{"name":"Upper rod section","groups":["usec","stud2"],"one":true,"cut":{"usec":"top"},"info":"Hangs on the all-thread under the top shelf. 2 1/2\" tapped top gives +/-1\" of height at each corner. Stud set in the bottom in the shop.","spec":[["Size","1/2\" solid brass x 18 3/4\""],["Taps","5/16-18, 2 1/2\" top, 1\" bottom"],["Qty","4"]]},{"name":"Stud","groups":["stud1"],"one":true,"info":"Joins two rod sections through a shelf and clamps it. No gap at either face.","spec":[["Size","5/16-18 x 6 3/4\""],["Material","18-8 stainless"],["Qty","8"]]},{"name":"Lower rod section","groups":["lsec","stud1"],"one":true,"cut":{"lsec":"top"},"info":"Between the middle and bottom shelves, tapped both ends.","spec":[["Size","1/2\" solid brass x 18 3/4\""],["Taps","5/16-18 x 1\", both ends"],["Qty","4"]]},{"name":"Bottom rod","groups":["brod"],"one":true,"cut":{"brod":"top"},"info":"From the bottom shelf into the stone. Its foot sits 1/2\" down in the core; it carries no weight.","spec":[["Size","1/2\" solid brass x 23 5/8\""],["Taps","5/16-18 x 1\", both ends"],["Qty","4"]]},{"name":"Counter collar","groups":["collar"],"one":true,"cut":{"collar":"a"},"info":"Slides down the rod into the 3/4\" core and sits flush with the stone. The rod reads as standing in the counter.","spec":[["Size","3/4\" OD x 1/2\" ID x 1 1/2\""],["Material","brass, MTL-03"],["Qty","4"]]},{"name":"Hold-down","groups":["cabthr","cplate","washer","nut"],"one":true,"info":"Inside the cabinet, up through the cabinet top into the rod foot. Snug only: it keeps the rod still; the weight stays on the ceiling.","spec":[["All-thread","5/16-18 x 3 1/2\", stainless"],["Plate","2\" x 2\" x 1/4\""],["Washer + nut","5/16\""],["Qty","4 sets"]]},{"name":"Shelf","groups":["lframe3","glass3","gbush3","spacer3","uframe3"],"info":"Assembled on padded horses: lower frame, glass with clear bushings, corner spacers and center standoffs, upper frame.","spec":[["Glass","1/2\" bronze, 6'-6\" x 1'-8\""],["Frames","1\" x 3/8\" brass bar"],["Qty","3"]]},{"name":"Glass bushing","groups":["gbush3"],"one":true,"info":"Clear bushing in each 3/4\" glass hole, flush with both faces. Keeps the brass off the glass.","spec":[["Size","3/4\" OD x 1/2\" ID x 1/2\""],["Qty","12"]]},{"name":"Corner spacer","groups":["spacer3"],"one":true,"info":"Brass tube through the glass between the two frames. The stud or all-thread passes through it.","spec":[["Size","1/2\" OD, 11/32\" bore x 4 1/2\""],["Qty","12"]]}],"about_title":"The shelves","about":["Three glass shelves hang from the ceiling on four brass rods that pass into the stone counter. Everything hangs: a threaded insert in the backer above the ceiling, a stainless all-thread down through the top shelf, then solid brass rod sections joined by stainless studs through the two lower shelves. The rods only look like they stand on the counter.","A brass sleeve hides the all-thread above the top shelf. It is cut to length on site and runs up into the ceiling hole, so it absorbs the ceiling height. Each corner of the top shelf adjusts +/-1\" on the all-thread. Every piece goes in from below with room to move; the bottom rods tip in under the glass and drop into the counter cores."],"finishes":[["MTL-03","Solid brass, satin brass lacquered, to match the Henry Blake sample. Rods, sleeves, frames, spacers, collars."],["GLAZ-03","1/2\" bronze-tinted tempered glass."],["Hardware","18-8 stainless all-thread and studs; 5/16-18 insert in the backer; zinc plate, washer and nut inside the cabinet."],["Bushings","Clear, in the glass holes; nylon inside the sleeves."]],"confirm":["Millwork under the counter (Benchmark): A400 shows the rods landing between the wine fridge and the ice maker, and between the drawer cabinet and the beverage fridge. Each rod needs a solid partition or double gable there, full depth, with solid material under the stone and access to the hold-down nut.","Backer (Mike Schaap): 12\" x 12\" pads or continuous strips, 1 1/2\" min., bottom 2\" above the finish ceiling.","Stone (fabricator): 3/4\" cores at the four rods, located from ChiLab's template.","Ceiling height above the counter, verified on site before the sleeves are cut."],"facts":[["Rods","(4) 1/2\" brass, 4'-6\" x 1'-3\" o.c."],["Glass","(3) 1/2\" x 6'-6\" x 1'-8\""],["Bottom of lowest frame","1'-11 1/8\" above the counter"],["Shelf spacing","2'-0\""],["Ceiling above counter","9'-5 1/4\" (A400, V.I.F.)"],["Hangs from","5/16-18 insert + all-thread"],["Height adjustment","+/-1\" at each corner"],["Sleeve","1/2\" OD brass tube, cut on site"],["Rod sections","(2) 18 3/4\" + bottom 23 5/8\""],["Joints","5/16-18 stainless studs"],["Glass bushings","clear, in 3/4\" holes"],["Counter","3/4\" core + flush collar"],["Hold-down","all-thread, plate, nut, snug"],["Weight, empty","~335 lb"]],"note":"Everything hangs from the ceiling: insert, all-thread, then the rod sections and studs down through the shelves. The rods only look like they stand on the counter. Every piece goes in from below with room to move."};
+const M2G = p => new THREE.Vector3(p[0], p[2], -p[1]);          // model (X, Y, Z up) -> scene
+const AXIS = { x: M2G([1, 0, 0]), y: M2G([0, 1, 0]), z: M2G([0, 0, 1]) };
+const CX = (CFG.center || [0, 0, 0])[0];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- light / dark
+const root = document.documentElement;
+const darkQ = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQ.matches;
+function syncTheme(){
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.themeSet === 'dark') === isDark())));
+  const c = new THREE.Color(getComputedStyle(root).getPropertyValue('--vp').trim());
+  scene.background = c; if (pScene) pScene.background = c.clone();
+  dirty = true; pDirty = true;
+}
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+  root.dataset.theme = b.dataset.themeSet;
+  try { localStorage.setItem('duneland-theme', b.dataset.themeSet); } catch (e) {}
+  syncTheme();
+}));
+darkQ.addEventListener('change', syncTheme);
+
+// ---------- renderer
+const stage = $('stage');
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+function lights(sc, r){
+  const pm = new THREE.PMREMGenerator(r);
+  sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xb8afa2, 0.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(-1, 2, 1.5); sc.add(sun);
+  const fill = new THREE.DirectionalLight(0xfff6ea, 0.9); fill.position.set(0.6, -1.2, 1.4); sc.add(fill);
+  const under = new THREE.DirectionalLight(0xfffaf0, 0.7); under.position.set(-0.3, -1, -0.6); sc.add(under);   // ceiling details are seen from below
+}
+lights(scene, renderer);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.2, 5000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+let dirty = true, pDirty = true, pScene = null;
+
+// ---------- materials
+function specFor(group){
+  for (const [k, v] of Object.entries(CFG.materials)) if (group === k || group.startsWith(k)) return v;
+  return { color: '#888888' };
+}
+function mat(spec){
+  const m = spec.glass
+    ? new THREE.MeshPhysicalMaterial({ color: spec.color, roughness: 0.05, metalness: 0, transparent: true, opacity: spec.opacity ?? 0.35, depthWrite: false })
+    : new THREE.MeshStandardMaterial({ color: spec.color, roughness: spec.rough ?? 0.6, metalness: spec.metal ?? 0,
+        transparent: spec.opacity !== undefined, opacity: spec.opacity ?? 1, depthWrite: spec.opacity === undefined });
+  if (spec.emissive) { m.emissive = new THREE.Color(spec.emissive); m.emissiveIntensity = spec.lit ? 1.5 : 0; }
+  return m;
+}
+function setAlpha(m, spec, a){
+  const full = spec.opacity ?? (spec.glass ? 0.35 : 1);
+  const solid = !spec.glass && spec.opacity === undefined;
+  m.opacity = full * a;
+  const opaque = solid && a > 0.999;
+  m.transparent = !opaque; m.depthWrite = opaque;
+}
+
+// ---------- threads: a V-thread helix built here so the model file stays small
+function threadGeometry(r, len, pitch, depth){
+  const seg = 16, per = 5;
+  const rings = Math.max(2, Math.ceil(len / pitch * per));
+  const pos = [], idx = [];
+  for (let i = 0; i <= rings; i++) {
+    const y = -len / 2 + len * i / rings;
+    for (let j = 0; j < seg; j++) {
+      const th = 2 * Math.PI * j / seg;
+      let ph = (y / pitch - th / (2 * Math.PI)) % 1; if (ph < 0) ph += 1;
+      const rr = r - depth + depth * (1 - Math.abs(2 * ph - 1));
+      pos.push(rr * Math.cos(th), y, -rr * Math.sin(th));
+    }
+  }
+  for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+    const a = i * seg + j, b = i * seg + (j + 1) % seg, c = a + seg, d = b + seg;
+    idx.push(a, c, b, b, c, d);
+  }
+  const base = pos.length / 3;
+  pos.push(0, -len / 2, 0, 0, len / 2, 0);
+  for (let j = 0; j < seg; j++) {
+    idx.push(base, j, (j + 1) % seg);
+    idx.push(base + 1, rings * seg + (j + 1) % seg, rings * seg + j);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+function threadSpec(name){
+  for (const [k, v] of Object.entries(CFG.threads || {})) if (name === k || name.startsWith(k)) return v;
+  return null;
+}
+
+// ---------- model
+const groups = {};                 // name -> [{ o, C (scene), Cm (model), mat, spec, vars: { tag: cutaway } }]
+const cuts = [];
+let ready = false;
+const modelRoot = new THREE.Group(); scene.add(modelRoot);
+new GLTFLoader().load('model.glb?v=20261121b', gltf => {
+  gltf.scene.updateMatrixWorld(true);
+  const meshes = []; gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+  for (const o of meshes) {
+    const name = (o.name || o.parent?.name || '').split('__')[0];
+    let geo = o.geometry.clone(); geo.applyMatrix4(o.matrixWorld);
+    if (geo.getAttribute('color')) geo.deleteAttribute('color');
+    geo.computeBoundingBox();
+    const C = geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-C.x, -C.y, -C.z);
+    const th = threadSpec(name);
+    if (th) { const s = geo.boundingBox.getSize(new THREE.Vector3()); geo = threadGeometry(s.x / 2, s.y, th.pitch, th.depth); }
+    else geo = toCreasedNormals(geo, Math.PI / 6);
+    const spec = specFor(name), m = mat(spec);
+    const mesh = new THREE.Mesh(geo, m); mesh.position.copy(C); modelRoot.add(mesh);
+    if (name.includes('~')) { mesh.visible = false; cuts.push({ name, o: mesh, C, mat: m, spec }); continue; }
+    (groups[name] ||= []).push({ o: mesh, C, Cm: [C.x, -C.z, C.y], mat: m, spec, vars: {}, name });
+  }
+  for (const c of cuts) {       // each cutaway belongs to the nearest object of its group; it is posed from that object's center
+    const [base, tag] = c.name.split('~');
+    const it = (groups[base] || []).reduce((a, b) => Math.hypot(b.C.x - c.C.x, b.C.z - c.C.z) < Math.hypot(a.C.x - c.C.x, a.C.z - c.C.z) ? b : a);
+    c.o.geometry.translate(c.C.x - it.C.x, c.C.y - it.C.y, c.C.z - it.C.z);
+    it.vars[tag] = c;
+  }
+  for (const n of Object.keys(groups)) STEPS.forEach((s, i) => (s.remove || []).forEach(r => { if (n === r || n.startsWith(r)) removedAt[n] = i; }));
+  $('load').remove();
+  ready = true;
+  frame(CFG.cams[CFG.start_cam], true);
+  showAssembled();
+  initParts();
+  if (new URLSearchParams(location.search).has('play')) setTimeout(() => go(0, true), 600);   // ?play starts the full sequence
+}, undefined, e => { $('load').textContent = 'The model did not load. Reload the page to try again.'; console.error(e); });
+
+// ---------- camera
+let camTween = null;
+function camOf(c){ return typeof c === 'string' ? CFG.cams[c] : c; }
+function frame(c, now){
+  c = camOf(c); if (!c) return;
+  const eye = c.eyeV || M2G(c.eye), tgt = c.tgtV || M2G(c.target);
+  if (now) { camera.position.copy(eye); controls.target.copy(tgt); controls.update(); dirty = true; return; }
+  camTween = { e0: camera.position.clone(), t0: controls.target.clone(), e1: eye, t1: tgt, s: performance.now() };
+}
+
+// ---------- timeline (same rules as install_motion.py)
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const STEPS = CFG.steps;
+const moves = {};
+STEPS.forEach((s, i) => s.parts.forEach(m => (moves[m.g] ||= []).push({ i, m })));
+const removedAt = {};
+const isCtx = n => (CFG.context || []).some(c => n === c || n.startsWith(c));
+const matches = (n, list) => (list || []).some(c => n === c || n.startsWith(c));
+
+function interp(keys, k){
+  if (k <= keys[0][0]) return keys[0].slice(1);
+  for (let j = 0; j < keys.length - 1; j++) {
+    const a = keys[j], b = keys[j + 1];
+    if (k <= b[0]) { const s = ease((k - a[0]) / Math.max(1e-9, b[0] - a[0])); return a.slice(1).map((v, q) => v + (b[q + 1] - v) * s); }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _P = new THREE.Vector3();
+function pose(item, m, k, o = item.o, noSpin = false){
+  if (!m) { o.position.copy(item.C); o.quaternion.identity(); return; }
+  const d = interp(m.keys, k);
+  const sgn = m.tilt_out ? (item.Cm[0] >= CX ? 1 : -1) : 1;
+  const off = M2G([d[0] * sgn, d[1], d[2]]);
+  _P.copy(item.C).add(M2G(m.pivot));
+  _q1.setFromAxisAngle(AXIS[m.tilt_axis], THREE.MathUtils.degToRad(d[3] * sgn));
+  _q2.setFromAxisAngle(AXIS[m.spin_axis], noSpin ? 0 : -2 * Math.PI * d[4]);
+  _v.copy(item.C).sub(_P).addScaledVector(AXIS[m.spin_axis], d[5]).applyQuaternion(_q1);
+  o.position.copy(_P).add(off).add(_v);
+  o.quaternion.copy(_q1).multiply(_q2);
+}
+function state(n, i, t){
+  if (removedAt[n] !== undefined && removedAt[n] < i) return { present: false };
+  const mv = moves[n] || [];
+  const here = mv.find(x => x.i === i), before = mv.filter(x => x.i < i);
+  if (here) {
+    const [a, b] = here.m.at, k = clamp((t - a) / Math.max(1e-9, b - a));
+    const entering = !before.length && !isCtx(n);
+    let alpha = 1;
+    if (entering) { if (t < a) return { present: false }; if (here.m.fade !== false) alpha = clamp((t - a) / Math.max(1e-6, (b - a) * 0.3)); }
+    return { present: true, m: here.m, k, alpha };
+  }
+  if (before.length) return { present: true, m: before[before.length - 1].m, k: 1, alpha: 1 };
+  if (isCtx(n)) return { present: true, m: null, k: 1, alpha: 1 };
+  return { present: false };
+}
+function hideVars(it){ for (const v of Object.values(it.vars)) v.o.visible = false; }
+function apply(i, t){
+  const st = STEPS[i];
+  for (const [n, items] of Object.entries(groups)) {
+    const s = state(n, i, t);
+    let alpha = s.alpha ?? 1;
+    if (removedAt[n] === i) alpha *= 1 - ease(clamp((t - 0.7) / 0.3));
+    const xr = matches(n, st.xray);
+    const tags = (st.cut || []).filter(c => c.split('~')[0] === n).map(c => c.split('~')[1]);
+    for (const it of items) {
+      const cv = tags.map(tg => it.vars[tg]).find(Boolean);
+      hideVars(it); it.o.visible = false;
+      const target = cv || it;
+      target.o.visible = s.present && alpha > 0.002;
+      if (!target.o.visible) continue;
+      pose(it, s.m, s.k, target.o, !!cv);
+      setAlpha(target.mat, it.spec, alpha * (xr ? 0.2 : 1));
+    }
+  }
+  const gs = STEPS.findIndex(s => s.glow);
+  glow(gs < 0 ? 1 : i > gs ? 1 : i === gs ? clamp(t * 1.4) : 0);
+  dirty = true;
+}
+function glow(k){ for (const items of Object.values(groups)) for (const it of items) if (it.spec.emissive && !it.spec.lit) it.mat.emissiveIntensity = 1.6 * k; }
+function showAssembled(ghostBut){
+  for (const [n, items] of Object.entries(groups)) {
+    const hide = removedAt[n] !== undefined || matches(n, CFG.hide_when_done);
+    for (const it of items) {
+      hideVars(it); it.o.visible = !hide; pose(it, null, 1);
+      setAlpha(it.mat, it.spec, ghostBut && !ghostBut.has(it) ? 0.12 : 1);
+    }
+  }
+  glow(1); dirty = true;
+}
+
+// ---------- labels pinned to the model
+const notesEl = $('notes'), leadsEl = $('leads');
+let live = [];
+function setNotes(list){
+  notesEl.replaceChildren(); leadsEl.replaceChildren(); live = [];
+  for (const n of list || []) {
+    const el = document.createElement('div'); el.className = 'note'; el.textContent = n.t; el.style.opacity = 0;
+    notesEl.appendChild(el);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    for (const x of [line, dot]) { x.setAttribute('stroke', 'var(--brass)'); x.style.opacity = 0; leadsEl.appendChild(x); }
+    line.setAttribute('stroke-width', '1.2'); dot.setAttribute('r', '3'); dot.setAttribute('fill', 'var(--tag)'); dot.setAttribute('stroke-width', '1.5');
+    live.push({ el, line, dot, p: M2G(n.p), o: n.o || [40, -40] });
+  }
+}
+const _s = new THREE.Vector3();
+function placeNotes(show){
+  if (!live.length) return;
+  const W = stage.clientWidth, H = stage.clientHeight, narrow = W < 640;
+  const vw = $('views'), capEl = document.querySelector('.caption');
+  const top = vw.offsetTop + vw.offsetHeight + 8, bottom = capEl.offsetTop - 8;
+  const placed = [];
+  for (const n of live) {
+    _s.copy(n.p).project(camera);
+    const behind = _s.z > 1;
+    const ax = (_s.x + 1) / 2 * W, ay = (1 - _s.y) / 2 * H;
+    const ox = n.o[0] * (narrow ? 0.55 : 1), oy = n.o[1] * (narrow ? 0.7 : 1);
+    const w = n.el.offsetWidth, h = n.el.offsetHeight;
+    let x = ox < 0 ? ax + ox - w : ax + ox, y = oy < 0 ? ay + oy - h : ay + oy;
+    x = clamp(x, 8, W - w - 8); y = clamp(y, top, bottom - h);
+    for (const r of placed) if (x < r.x + r.w + 6 && x + w + 6 > r.x && y < r.y + r.h + 4 && y + h + 4 > r.y) y = r.y + r.h + 6;   // no overlaps
+    y = clamp(y, top, bottom - h);
+    placed.push({ x, y, w, h });
+    n.el.style.left = x + 'px'; n.el.style.top = y + 'px';
+    const ex = clamp(ax, x, x + w), ey = clamp(ay, y, y + h);
+    n.line.setAttribute('x1', ax); n.line.setAttribute('y1', ay); n.line.setAttribute('x2', ex); n.line.setAttribute('y2', ey);
+    n.dot.setAttribute('cx', ax); n.dot.setAttribute('cy', ay);
+    const op = show && !behind && ax > -20 && ax < W + 20 && ay > -20 && ay < H + 20 ? 1 : 0;
+    n.el.style.opacity = op; n.line.style.opacity = op; n.dot.style.opacity = op;
+  }
+}
+
+// ---------- camera view buttons, legend
+for (const [label, cam] of CFG.views || []) {
+  const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = label;
+  b.addEventListener('click', () => frame(cam)); $('views').appendChild(b);
+}
+$('legend').innerHTML = (CFG.legend || []).map(([c, t]) => `<span><i class="sw" style="background:${c}"></i>${esc(t)}</span>`).join('');
+
+// ---------- installation list and controls
+const stepsEl = $('steps');
+const items = [];
+let lastPhase = null, ol = null;
+STEPS.forEach((s, i) => {
+  const ph = (s.id || '')[0];
+  if (ph !== lastPhase) {
+    lastPhase = ph;
+    const h = document.createElement('p'); h.className = 'phase'; h.textContent = `${ph} · ${CFG.phases?.[ph] || ''}`; stepsEl.appendChild(h);
+    ol = document.createElement('ol'); stepsEl.appendChild(ol);
+  }
+  const li = document.createElement('li');
+  const b = document.createElement('button'); b.type = 'button';
+  b.innerHTML = `<span class="sid">${esc(s.id)}</span><span><span class="who">${esc(s.who)}</span>${esc(s.label)}</span>`;
+  b.addEventListener('click', () => go(i, true));
+  li.appendChild(b); ol.appendChild(li); items.push(li);
+});
+const playBtn = $('play'), countEl = $('count'), progEl = $('prog'), capEl = $('cap');
+const HOLD = 1400;                 // ms to read the labels before the next step
+let run = null;                    // { i, t0, playing, once, t, holdUntil }
+function sync(){
+  playBtn.textContent = run?.playing ? 'Pause' : 'Play';
+  items.forEach((li, i) => { li.classList.toggle('on', !!run && i === run.i); li.classList.toggle('done', !!run && i < run.i); });
+  if (!run) { capEl.innerHTML = `<small>${STEPS.length} steps</small>Assembled. Press Play, or pick a step.`; countEl.textContent = ''; progEl.style.width = '0'; return; }
+  const s = STEPS[run.i], ph = (s.id || '')[0];
+  capEl.innerHTML = `<small>${esc(s.id)} · ${esc(CFG.phases?.[ph] || '')} · <b>${esc(s.who)}</b></small>${esc(s.label)}`;
+  countEl.textContent = `${run.i + 1} / ${STEPS.length}`;
+}
+function go(i, play, once){
+  if (!ready) return;
+  i = clamp(i, 0, STEPS.length - 1);
+  run = { i, t0: performance.now(), playing: play, once: !!once, t: 0, holdUntil: 0 };
+  if (STEPS[i].cam) frame(STEPS[i].cam);
+  setNotes(STEPS[i].notes); apply(i, 0); sync();
+  const li = items[i], box = stepsEl;
+  if (li.offsetTop < box.scrollTop || li.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTop = li.offsetTop - 60;
+}
+function stop(){ run = null; setNotes([]); showAssembled(); sync(); }
+playBtn.addEventListener('click', () => {
+  if (!run) return go(0, true);
+  run.playing = !run.playing;
+  if (run.playing) { if (run.t >= 1) return go(run.i + 1 < STEPS.length ? run.i + 1 : 0, true); run.t0 = performance.now() - run.t * dur(run.i); }
+  sync();
+});
+$('prev').addEventListener('click', () => go(run ? run.i - 1 : STEPS.length - 1, true, true));
+$('next').addEventListener('click', () => go(run ? run.i + 1 : 0, true, true));
+$('whole').addEventListener('click', () => { stop(); frame(CFG.cams[CFG.start_cam]); });
+addEventListener('keydown', e => {
+  if (e.target.closest?.('button, input') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowRight') $('next').click();
+  else if (e.key === 'ArrowLeft') $('prev').click();
+  else if (e.key === ' ') { e.preventDefault(); playBtn.click(); }
+});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dur = i => STEPS[i].dur * 1000 * (reduce ? 0.35 : 1);
+
+// ---------- parts viewer
+const pCanvas = $('pgl');
+const pRenderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true });
+pRenderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+pRenderer.outputColorSpace = THREE.SRGBColorSpace;
+pRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+pScene = new THREE.Scene(); lights(pScene, pRenderer);
+const pCam = new THREE.PerspectiveCamera(30, 1, 0.05, 2000);
+const pControls = new OrbitControls(pCam, pCanvas); pControls.enableDamping = true;
+pControls.addEventListener('change', () => pDirty = true);
+let pGroup = null, pSel = null, pR = 1;
+const FOCUS = M2G(CFG.focus || CFG.center || [0, 0, 0]);
+function partObjects(P, useCut){
+  const out = [];
+  for (const g of P.groups) {
+    const its = groups[g] || [];
+    if (!its.length) continue;
+    const pick = P.one ? [its.reduce((a, b) => b.C.distanceTo(FOCUS) < a.C.distanceTo(FOCUS) ? b : a)] : its;
+    for (const it of pick) out.push({ it, src: useCut && P.cut && it.vars[P.cut[g]] ? it.vars[P.cut[g]] : it });
+  }
+  return out;
+}
+function showPart(k){
+  const P = CFG.parts[k]; pSel = k;
+  [...$('pgrid').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
+  $('pcutl').hidden = !P.cut;
+  const useCut = !!P.cut && $('p-cut').checked;
+  if (pGroup) pScene.remove(pGroup);
+  pGroup = new THREE.Group();
+  for (const { it, src } of partObjects(P, useCut)) {
+    const m = mat(it.spec); setAlpha(m, it.spec, 1);
+    if (it.spec.emissive && !it.spec.lit) m.emissiveIntensity = 0.6;
+    const mesh = new THREE.Mesh(src.o.geometry, m); mesh.position.copy(it.C); pGroup.add(mesh);
+  }
+  const box = new THREE.Box3().setFromObject(pGroup), c = box.getCenter(new THREE.Vector3());
+  pGroup.position.sub(c); pScene.add(pGroup);
+  pR = Math.max(0.3, box.getSize(new THREE.Vector3()).length() / 2);
+  pView('side');
+  $('pinfo').innerHTML = `<b>${esc(P.name)}</b><br>${esc(P.info)}` +
+    (P.spec ? `<dl>${P.spec.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '');
+  pDirty = true;
+}
+function pView(v){
+  const d = pR * 4.3;
+  const dir = v === 'above' ? new THREE.Vector3(0.001, 1, 0.02) : v === 'below' ? new THREE.Vector3(0.001, -1, 0.02) : new THREE.Vector3(-0.55, 0.35, 0.75);
+  pCam.position.copy(dir.normalize().multiplyScalar(d)); pControls.target.set(0, 0, 0); pControls.update(); pDirty = true;
+}
+function initParts(){
+  const grid = $('pgrid');
+  (CFG.parts || []).forEach((P, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = P.name;
+    b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => showPart(k)); grid.appendChild(b);
+  });
+  if ((CFG.parts || []).length) showPart(0);
+}
+$('p-above').addEventListener('click', () => pView('above'));
+$('p-below').addEventListener('click', () => pView('below'));
+$('p-side').addEventListener('click', () => pView('side'));
+$('p-cut').addEventListener('change', () => showPart(pSel));
+$('p-find').addEventListener('click', () => {
+  if (pSel === null) return;
+  const objs = partObjects(CFG.parts[pSel], false);
+  run = null; setNotes([]); sync();
+  showAssembled(new Set(objs.map(o => o.it)));
+  const box = new THREE.Box3(); objs.forEach(o => box.expandByObject(o.it.o));
+  const c = box.getCenter(new THREE.Vector3()), r = Math.max(2, box.getSize(new THREE.Vector3()).length() / 2);
+  const dir = new THREE.Vector3(-0.45, 0.25, 0.85).normalize();
+  frame({ eyeV: c.clone().addScaledVector(dir, r * 3.2), tgtV: c });
+  capEl.innerHTML = `<small>Part</small>${esc(CFG.parts[pSel].name)}, shown in place. The rest is see-through.`;
+});
+
+// ---------- notes below the model
+$('about').innerHTML = `<h2>${esc(CFG.about_title || 'The system')}</h2>` + (CFG.about || []).map(p => `<p>${esc(p)}</p>`).join('');
+for (const [k, v] of CFG.facts) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; $('facts').append(dt, dd); }
+$('finishes').innerHTML = `<h2>Finishes and hardware</h2><dl class="spec">` + (CFG.finishes || []).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') + `</dl>`;
+$('confirm').innerHTML = `<h2>To confirm</h2><ul>` + (CFG.confirm || []).map(p => `<li>${esc(p)}</li>`).join('') + `</ul><p class="src">${esc(CFG.note || '')}</p>`;
+
+// ---------- loop
+function resize(){
+  const r = canvas.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  leadsEl.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+  const p = pCanvas.getBoundingClientRect();
+  pRenderer.setSize(p.width, p.height, false); pCam.aspect = p.width / Math.max(1, p.height); pCam.updateProjectionMatrix();
+  dirty = true; pDirty = true;
+}
+new ResizeObserver(resize).observe(canvas); new ResizeObserver(resize).observe(pCanvas); resize();
+controls.addEventListener('change', () => dirty = true);
+syncTheme(); sync();
+function tick(now){
+  if (camTween) {
+    const k = ease(clamp((now - camTween.s) / (reduce ? 1 : 1200)));
+    camera.position.lerpVectors(camTween.e0, camTween.e1, k); controls.target.lerpVectors(camTween.t0, camTween.t1, k);
+    if (k >= 1) camTween = null; dirty = true;
+  }
+  if (run && run.playing) {
+    run.t = Math.min(1, (now - run.t0) / dur(run.i));
+    apply(run.i, run.t);
+    if (run.t >= 1 && run.once) { run.playing = false; sync(); }
+    else if (run.t >= 1) {
+      if (!run.holdUntil) run.holdUntil = now + HOLD;
+      else if (now >= run.holdUntil) {
+        if (run.i < STEPS.length - 1) go(run.i + 1, true);
+        else { stop(); frame(CFG.cams[CFG.start_cam]); }
+      }
+    }
+  }
+  progEl.style.width = run ? (100 * (run.i + run.t) / STEPS.length).toFixed(2) + '%' : '0';
+  if (controls.update() || dirty) {
+    renderer.render(scene, camera);
+    placeNotes(!!run && (run.t > 0.12 || !run.playing));
+    dirty = false;
+  }
+  if (pControls.update() || pDirty) { pRenderer.render(pScene, pCam); pDirty = false; }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function jump(i, t){ go(i, false); camTween = null; frame(STEPS[i].cam || CFG.start_cam, true); run.t = t; apply(i, t); sync(); }
+window.__sim = { go, stop, frame, apply, jump, showPart, CFG, groups, get run(){ return run; } };
+</script>
+</body>
+</html>
